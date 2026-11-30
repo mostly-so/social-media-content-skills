@@ -24,6 +24,8 @@ https://mostly.so/api/mcp
 claude mcp add --transport http --scope user mostly https://mostly.so/api/mcp
 ```
 
+**Cursor plugin**: this repo is also a Cursor plugin (`.cursor-plugin/plugin.json` and `mcp.json`). It installs the skills and the Mostly MCP server together; sign in on the first call.
+
 **CLI** (any agent with a shell):
 
 ```bash

@@ -1,0 +1,14 @@
+{
+  "name": "mostly",
+  "version": "0.3.0",
+  "description": "Social media content skills: find outlier posts, mine comments, tear down creators and competitors, break down viral posts, clone and remix carousels, make product photos and UGC videos, and schedule posts, powered by the Mostly MCP server.",
+  "author": {
+    "name": "Mostly So Labs",
+    "email": "hello@mostly.so"
+  },
+  "homepage": "https://mostly.so",
+  "repository": "https://github.com/mostly-so/social-media-content-skills",
+  "license": "MIT",
+  "keywords": ["social-media", "content-marketing", "tiktok", "instagram", "youtube", "ugc", "carousel", "competitor-analysis", "mcp"],
+  "logo": "assets/logo-400.png"
+}
