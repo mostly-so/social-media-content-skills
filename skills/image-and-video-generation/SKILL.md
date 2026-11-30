@@ -21,7 +21,7 @@ Generate images and videos through the `mostly` CLI. One command covers both: th
 
 1. If `mostly` is not on `$PATH`: `npm i -g mostly`.
 2. Run `mostly auth status`. If it says "Not logged in", ask the user to run `mostly auth login` themselves (it opens the browser to sign in) and wait. Never ask the user to paste an API key into chat.
-3. If the workspace has several brands and the request is about one of them, run `mostly brands list` and pass `--brand <id>` (or `mostly brands use <id>` once). If the user's brand isn't there yet, add it from its website with `mostly tools call create_brand --args '{"url":"https://…"}'`; analysis takes a few minutes, so re-run `mostly brands list` until its status is `COMPLETED`.
+3. If the workspace has several brands and the request is about one of them, run `mostly brands list` and pass `--brand <id>` (or `mostly brands use <id>` once). If the user's brand isn't there yet, add it from its website with `mostly tools call create_brand --args '{"url":"https://…"}'`; it's usable in about a minute: re-run `mostly brands list` until its status is `COMPLETED` (a background pass keeps refining it for a few more minutes; no need to wait for that).
 
 ## UX rules
 

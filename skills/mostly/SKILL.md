@@ -40,7 +40,7 @@ Tool names and arguments are the same both ways.
 
 ## Brands
 
-Most tools work for one brand: its voice, palette, products and connected accounts. List them with `list_brands`. Over MCP pass `brandId` on each call; on the CLI run `mostly brands use <id>` once (or add `--brand <id>`). Add a brand from its website with `create_brand` (`{"url":"https://…"}`); its analysis takes a few minutes, so wait until `list_brands` shows it `COMPLETED`.
+Most tools work for one brand: its voice, palette, products and connected accounts. List them with `list_brands`. Over MCP pass `brandId` on each call; on the CLI run `mostly brands use <id>` once (or add `--brand <id>`). Add a brand from its website with `create_brand` (`{"url":"https://…"}`); it's usable in about a minute, once `list_brands` shows it `COMPLETED` (a background pass keeps refining it for a few more minutes).
 
 ## Credits
 
