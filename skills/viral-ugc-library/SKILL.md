@@ -1,0 +1,35 @@
+---
+name: viral-ugc-library
+description: Search Mostly's free library of viral product UGC - TikTok posts for real products (skincare, supplements, fashion, home, food, pets, tech) that beat their account's usual views - and open any post's hook, beats and why it worked. Use when the user wants examples, references or inspiration for a product or category, asks "show me viral UGC for X", "what formats work for supplements", "examples of unboxing videos", "which brands win with UGC", or wants proof before making content. Free; no credits.
+---
+
+# Viral UGC library
+
+A library of product posts that took off, saved daily by Mostly and free to search. Start here before paying for live searches: it is instant and costs nothing.
+
+**Calling Mostly:** use the Mostly MCP tools if they're connected, otherwise `mostly tools call <tool> --args '<json>'`. Setup: the `mostly` skill.
+
+## Find posts → `search_library`
+
+- `query`: the product or idea in plain words ("retinol serum", "air fryer", "protein powder"). Leave it empty to browse a category.
+- `category`: `BEAUTY`, `SUPPLEMENTS_WELLNESS`, `FITNESS`, `FASHION`, `HOME_KITCHEN`, `FOOD_DRINK`, `PETS`, `BABY_KIDS`, `TECH_GADGETS`.
+- `brand`: a slug from `list_library_brands`, or a brand name.
+- `sort`: `views`, `multiplier` (how far it beat the account's usual views), `newest`; with a query the default is best match.
+- `format`, `hook`, `productShown`: only match posts that have already been broken down (each result says `tagged`). Use them to narrow, not to start.
+- `mediaType`, `minViews`, `postedWithinDays`, `page` (24 a page).
+
+Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`, `brand`, `category`, and `tags` once broken down. Searches are free (a generous daily allowance per account).
+
+## Open one → `get_library_post`
+
+`id` from a search. Returns the breakdown: format, hook (verbatim and as a reusable pattern), beats in order, pacing, style, CTA, why it worked and how another brand could remix it. A post nobody has opened before is broken down on the spot (about 30 seconds) and counts toward a daily allowance of new breakdowns; posts already broken down are unlimited.
+
+## Who's winning → `list_library_brands`
+
+Brands in the library with posts, total views, views in the last 30 days and creators. `category` and `sort` (`views`, `recent_views`, `posts`). Pass a brand's `slug` to `search_library`.
+
+## Output
+
+1. **Examples table**: link, brand or account, views, multiplier, format (when tagged), the hook (first line or `hookText`).
+2. **What they share**: 2-4 patterns across the strongest posts (format, hook type, how the product is shown), each backed by the posts that show it. Open the top 2-3 with `get_library_post` for real evidence.
+3. **Next step**: offer to make the user's version of one: `remix_creative` or `clone_creative` with `creativeId` = the post's `id` (see `remix-winning-post`, `clone-viral-carousel`), or to go live for anything the library doesn't cover (`outlier-post-finder`, 1 credit per platform).

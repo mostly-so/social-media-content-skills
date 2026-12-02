@@ -46,6 +46,7 @@ Most tools work for one brand: its voice, palette, products and connected accoun
 
 | Action | Cost |
 |---|---|
+| `search_library`, `get_library_post`, `list_library_brands` | Free (daily allowance) |
 | `search_social_posts`, `search_social_creators` | 1 credit per platform searched |
 | `get_account_outliers` | 1 credit per account |
 | `search_meta_ads` | 1 credit per search |
@@ -63,6 +64,7 @@ Say what a step will cost before running anything large, and keep to what the us
 | The user wants | Skill |
 |---|---|
 | Find, copy and schedule what is working, end to end | `outliers-to-posts` |
+| Examples of viral product UGC by product, category or brand (free) | `viral-ugc-library` |
 | Posts beating their creator's usual numbers, on a topic or one account | `outlier-post-finder` |
 | What viewers ask, love and roast under a post | `comment-mining` |
 | Why one account works | `creator-teardown` |

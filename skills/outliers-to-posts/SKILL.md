@@ -17,6 +17,7 @@ Tell the user the research cost before running it: about 1 credit per platform p
 
 ## 2. Find outliers
 
+- **Library first (free):** `search_library` with the product or category (`query`, `category`). If it has strong matches, shortlist from it; open picks with `get_library_post` and use their `id` as the `creativeId` in step 3 onwards (no import needed).
 - **Topic:** `search_social_posts` with `query`, and `platforms` limited to where the brand posts. Add `mediaType: "CAROUSEL"` when the user wants carousels. Results come ranked by how far each beat its creator's usual numbers.
 - **Accounts:** `get_account_outliers` with `account` (handle or link), `platform` and `outliersOnly: true`.
 

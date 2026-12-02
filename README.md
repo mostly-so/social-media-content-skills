@@ -41,6 +41,7 @@ Setup for every client: [mostly.so/docs/mcp/setup](https://mostly.so/docs/mcp/se
 
 | Skill | Use it when you want to… | You get |
 |---|---|---|
+| [`viral-ugc-library`](skills/viral-ugc-library/) | Browse viral product UGC by product, category or brand, free | Examples with views and multipliers, the shared patterns, one-call breakdowns |
 | [`outlier-post-finder`](skills/outlier-post-finder/) | Find posts on a topic, or on one account, that beat their creator's usual views | Outlier table with multipliers, shared patterns, hooks to adapt |
 | [`comment-mining`](skills/comment-mining/) | Hear what viewers ask, want, object to and roast | Voice-of-customer report with verbatim quotes, FAQs, content ideas |
 | [`creator-teardown`](skills/creator-teardown/) | Understand why one creator or brand account works | Pillars, formats, hook patterns, cadence, a playbook to copy |
