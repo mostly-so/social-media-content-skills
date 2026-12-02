@@ -41,13 +41,13 @@ Native to each platform: hook in the first line; TikTok and Instagram 3-5 releva
 - one source of media: `slideDeckId` (carousel, slides in order), `storyboardExportId` (video), or `mediaUrls`
 - `scheduledFor`: ISO 8601 with the user's UTC offset (`2026-12-01T09:00:00+08:00`); null posts right after approval
 - `title`: optional (TikTok photo posts show up to 90 characters; YouTube uses it as the video title, or set it per account)
-- `tiktokPrivacyLevel`: only if the user said so, now or in brand memory
+- TikTok: posts go out to Everyone with comments, duet, stitch and recommended music on. Change them when the user or brand memory says so: `tiktokPrivacyLevel`, and `tiktok` (top level, or per account) with `allowComments`, `allowDuet`, `allowStitch`, `autoAddMusic` (photo posts; turn off when the slides should be silent), `aiGenerated` (AI label on videos), `disclosure` (`YOUR_BRAND` when the post promotes the brand's own product, `BRANDED_CONTENT` for a paid partnership)
 
 TikTok, Instagram and YouTube need media; YouTube needs exactly one video.
 
 ## 5. Publish or schedule
 
-- **The user said to publish or schedule it** ("post it", "schedule these for Thursday 9pm", or a standing rule like "schedule without asking"): call `publish_post` with the draft's `id`. It schedules when the post has a future `scheduledFor` (or pass one), and publishes right away with `scheduledFor: null`. It fails with the reason if something is missing, such as TikTok privacy: fix it with `update_post` or ask. Then report the scheduled time per account.
+- **The user said to publish or schedule it** ("post it", "schedule these for Thursday 9pm", or a standing rule like "schedule without asking"): call `publish_post` with the draft's `id`. It schedules when the post has a future `scheduledFor` (or pass one), and publishes right away with `scheduledFor: null`. It fails with the reason if something is missing: fix it with `update_post` or ask. Then report the scheduled time per account.
 - **Otherwise:** tell the user the drafts are waiting in **Publish → Drafts** at mostly.so for them to approve.
 
 `publish_post` is on the full Mostly MCP (`/api/mcp`) and the CLI, not on the research connector; without it, leave drafts for the user.
