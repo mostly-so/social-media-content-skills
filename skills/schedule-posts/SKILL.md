@@ -5,7 +5,7 @@ description: Turn finished Mostly carousels, videos or images into scheduled Tik
 
 # Schedule posts
 
-Agents create **drafts**; the user approves them in Mostly under **Publish**, then they go out at the scheduled time. Say this every time, so nobody thinks a post is live when it isn't.
+Agents create **drafts**. A draft goes out only when it's published: the user approves it in Mostly under **Publish**, or, when the user has told you to publish or schedule it, you call `publish_post` (step 5). Say which one happened every time, so nobody thinks a post is live when it isn't.
 
 **Calling Mostly:** use the Mostly MCP tools if they're connected, otherwise `mostly tools call <tool> --args '<json>'`. Setup: the `mostly` skill.
 
@@ -43,9 +43,16 @@ Native to each platform: hook in the first line; TikTok and Instagram 3-5 releva
 - `title`: optional (TikTok photo posts show up to 90 characters; YouTube uses it as the video title, or set it per account)
 - `tiktokPrivacyLevel`: only if the user said so, now or in brand memory
 
-TikTok, Instagram and YouTube need media; YouTube needs exactly one video. Then tell the user the drafts are waiting in **Publish → Drafts** at mostly.so.
+TikTok, Instagram and YouTube need media; YouTube needs exactly one video.
 
-## 5. Plan a schedule
+## 5. Publish or schedule
+
+- **The user said to publish or schedule it** ("post it", "schedule these for Thursday 9pm", or a standing rule like "schedule without asking"): call `publish_post` with the draft's `id`. It schedules when the post has a future `scheduledFor` (or pass one), and publishes right away with `scheduledFor: null`. It fails with the reason if something is missing, such as TikTok privacy: fix it with `update_post` or ask. Then report the scheduled time per account.
+- **Otherwise:** tell the user the drafts are waiting in **Publish → Drafts** at mostly.so for them to approve.
+
+`publish_post` is on the full Mostly MCP (`/api/mcp`) and the CLI, not on the research connector; without it, leave drafts for the user.
+
+## 6. Plan a schedule
 
 For a batch, spread posts out: about one a day per platform, at times the user's audience is awake, never two on one platform within a few hours. Show the plan as a table (date and time, platforms, post, caption's first line) before creating the drafts.
 

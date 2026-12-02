@@ -97,6 +97,6 @@ Posting to real accounts needs the user's approval in Mostly, so the CLI creates
    }'
    ```
    Platforms: `TIKTOK`, `INSTAGRAM`, `TWITTER` (X), `LINKEDIN`, `FACEBOOK`. `scheduledFor` is ISO 8601 with the user's UTC offset; omit it to post right after approval.
-4. Tell the user the draft is ready to review and approve in Mostly under **Publish → Drafts** (`<server>/publish`). Its response mentions `publish_post`: that tool isn't available from the CLI, so don't try to call it.
+4. If the user told you to post or schedule it, `mostly posts publish <postId> --yes` (it keeps the saved time, or pass `--at <time>` / `--now`). Otherwise tell the user the draft is ready to review and approve in Mostly under **Publish → Drafts** (`<server>/publish`).
 
 Slides post in deck order. Instagram shows 4:5 to 1.91:1, so taller slides get side bars there; mention this only if the user asks about cropping.
