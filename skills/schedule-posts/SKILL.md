@@ -57,6 +57,7 @@ For a batch, spread posts out: about one a day per platform, at times the user's
 | One post's status and live links | `get_post` |
 | Change caption, media, accounts (with a caption per account), platforms or time | `update_post`; `accounts` replaces the post's accounts; a new `scheduledFor` reschedules it |
 | Unschedule | `cancel_post`; it goes back to drafts |
+| Remove a post for good (any status) | `delete_post`; confirm first. A published post stays live on the platform |
 | A post failed | `get_post` for the error, fix it (often a reconnect), then `retry_post`; it posts only to the channels that failed |
 
 Published posts can't be edited.
