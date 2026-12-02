@@ -11,7 +11,7 @@ Agents create **drafts**; the user approves them in Mostly under **Publish**, th
 
 ## 1. Check the accounts
 
-`list_integrations` shows the connected accounts and any that need reconnecting. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`) and give the user the link.
+`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `composioAccountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`) and give the user the link.
 
 ## 2. Make sure the media is ready
 
@@ -21,17 +21,27 @@ Agents create **drafts**; the user approves them in Mostly under **Publish**, th
 
 ## 3. Write the caption
 
-Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short. If the platforms need very different captions, make one draft per platform.
+Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short. Check `search_brand_memory` for the brand's voice and posting rules first.
+
+**One post per piece of media.** When the same video or carousel goes to several accounts with different captions (a founder's X and the brand's X, or TikTok + Instagram + YouTube), make one post with a caption per account, not one post per account.
 
 ## 4. Create the draft
 
 `create_post_draft` with:
-- `content`: the caption
-- `platforms`: e.g. `["TIKTOK", "INSTAGRAM"]`; every connected account on those platforms is targeted
+- `content`: the main caption (accounts without their own use it)
+- `accounts`: the exact accounts, each `{ accountId, caption, title, tiktokPrivacyLevel }` (`null` for any you don't set). Use it whenever a platform has more than one account or the captions differ, e.g.
+  ```json
+  [
+    { "accountId": "ca_founder_x", "caption": "Founder take…", "title": null, "tiktokPrivacyLevel": null },
+    { "accountId": "ca_brand_x", "caption": "Brand version…", "title": null, "tiktokPrivacyLevel": null },
+    { "accountId": "ca_linkedin", "caption": "Longer LinkedIn post…", "title": null, "tiktokPrivacyLevel": null }
+  ]
+  ```
+- or `platforms`: e.g. `["TIKTOK", "INSTAGRAM"]`; every account of the brand on those platforms is targeted (pass `brandId` over MCP when the workspace has several brands)
 - one source of media: `slideDeckId` (carousel, slides in order), `storyboardExportId` (video), or `mediaUrls`
 - `scheduledFor`: ISO 8601 with the user's UTC offset (`2026-12-01T09:00:00+08:00`); null posts right after approval
-- `title`: optional (TikTok photo posts show up to 90 characters)
-- `tiktokPrivacyLevel`: only if the user said so
+- `title`: optional (TikTok photo posts show up to 90 characters; YouTube uses it as the video title, or set it per account)
+- `tiktokPrivacyLevel`: only if the user said so, now or in brand memory
 
 TikTok, Instagram and YouTube need media; YouTube needs exactly one video. Then tell the user the drafts are waiting in **Publish → Drafts** at mostly.so.
 
@@ -45,7 +55,7 @@ For a batch, spread posts out: about one a day per platform, at times the user's
 |---|---|
 | What's drafted, scheduled, published or failed | `list_posts` (filter by status, platform or text) |
 | One post's status and live links | `get_post` |
-| Change caption, media, platforms or time | `update_post`; a new `scheduledFor` reschedules it |
+| Change caption, media, accounts (with a caption per account), platforms or time | `update_post`; `accounts` replaces the post's accounts; a new `scheduledFor` reschedules it |
 | Unschedule | `cancel_post`; it goes back to drafts |
 | A post failed | `get_post` for the error, fix it (often a reconnect), then `retry_post`; it posts only to the channels that failed |
 
