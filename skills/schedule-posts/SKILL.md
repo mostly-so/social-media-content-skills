@@ -41,7 +41,7 @@ Native to each platform: hook in the first line; TikTok and Instagram 3-5 releva
 - one source of media: `slideDeckId` (carousel, slides in order), `storyboardExportId` (video), or `mediaUrls`
 - `scheduledFor`: ISO 8601 with the user's UTC offset (`2026-12-01T09:00:00+08:00`); null posts right after approval
 - `title`: optional (TikTok photo posts show up to 90 characters; YouTube uses it as the video title, or set it per account)
-- TikTok: posts go out to Everyone with comments, duet, stitch and recommended music on. Change them when the user or brand memory says so: `tiktokPrivacyLevel`, and `tiktok` (top level, or per account) with `allowComments`, `allowDuet`, `allowStitch`, `autoAddMusic` (photo posts; turn off when the slides should be silent), `aiGenerated` (AI label on videos), `disclosure` (`YOUR_BRAND` when the post promotes the brand's own product, `BRANDED_CONTENT` for a paid partnership)
+- TikTok: posts go out to Everyone with comments, duet, stitch and recommended music on. Change them when the user or brand memory says so: `tiktokPrivacyLevel`, and `tiktok` (top level, or per account) with `allowComments`, `allowDuet`, `allowStitch`, `autoAddMusic` (photo posts; turn off when the slides should be silent), `aiGenerated` (AI label on videos), `disclosure` (`YOUR_BRAND` when the post promotes the brand's own product, `BRANDED_CONTENT` for a paid partnership), `sendToDrafts` (lands in the account's TikTok drafts so the user can add a sound and post from the app)
 
 TikTok, Instagram and YouTube need media; YouTube needs exactly one video.
 
