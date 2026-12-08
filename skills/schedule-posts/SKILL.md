@@ -68,3 +68,14 @@ For a batch, spread posts out: about one a day per platform, at times the user's
 | A post failed | `get_post` for the error, fix it (often a reconnect), then `retry_post`; it posts only to the channels that failed |
 
 Published posts can't be edited.
+
+## Automations (n8n, Make, Zapier, scripts)
+
+When the user wants posting to run without a chat, such as from a spreadsheet, an n8n workflow or a cron job, point them at the REST API with an API key from **Settings → API & MCP** (`Authorization: Bearer mst_live_…`):
+
+- `GET https://mostly.so/api/v1/accounts`: account ids to post to.
+- `POST https://mostly.so/api/v1/posts`: the same fields as `create_post_draft`, and it schedules the post in one call (`draft: true` keeps it as a draft instead). Plan limits answer `402 PLAN_LIMIT`.
+- `GET` / `DELETE https://mostly.so/api/v1/posts/{id}`: status and live links, or remove it.
+- `POST https://mostly.so/api/v1/webhooks` with `{ "url": "…" }`: Mostly POSTs `post.published` and `post.failed` with the full post, signed in `x-mostly-signature`.
+
+Guides: https://mostly.so/docs/api/posts, https://mostly.so/docs/api/webhooks and https://mostly.so/docs/api/n8n. Ready-made n8n workflows (Google Sheets scheduler, live links + Slack alerts) import from the n8n guide.
