@@ -11,7 +11,7 @@ Agents create **drafts**. A draft goes out only when it's published: the user ap
 
 ## 1. Check the accounts
 
-`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `composioAccountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`) and give the user the link.
+`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `accountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`) and give the user the link.
 
 ## 2. Make sure the media is ready
 
