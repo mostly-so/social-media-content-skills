@@ -28,6 +28,10 @@ Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`,
 
 Brands in the library with posts, total views, views in the last 30 days and creators. `category` and `sort` (`views`, `recent_views`, `posts`). Pass a brand's `slug` to `search_library`.
 
+## One brand in depth → `get_library_brand`
+
+For brands with `hasReport: true`: every creator TikTok found about the brand, with total views, posts over 100K, new posts a week, views by the month posts went up, formats and how each does, who brings the views, top creators and one-line ideas from the best posts, plus the posts with filters (`format`, `language`, `creatorSize`, `paidOnly`, `sort`). Free accounts get 5 reports a day with the top 12 posts; Starter and Pro get 100 a day, every post and creators' public emails. Use it for "how does X do UGC", competitor comparisons and finding creators. These posts aren't in `search_library`: to remake one, `import_creative` its url first.
+
 ## Output
 
 1. **Examples table**: link, brand or account, views, multiplier, format (when tagged), the hook (first line or `hookText`).

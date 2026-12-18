@@ -47,6 +47,7 @@ Most tools work for one brand: its voice, palette, products and connected accoun
 | Action | Cost |
 |---|---|
 | `search_library`, `get_library_post`, `list_library_brands` | Free (daily allowance) |
+| `get_library_brand` | Free: 5 brand reports a day, top 12 posts; Starter and Pro: 100 a day, every post, creator emails |
 | `search_social_posts`, `search_social_creators` | 1 credit per platform searched |
 | `get_account_outliers` | 1 credit per account |
 | `search_meta_ads` | 1 credit per search |
