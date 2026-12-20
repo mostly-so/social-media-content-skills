@@ -1,0 +1,18 @@
+{
+  "name": "mostly",
+  "displayName": "Mostly",
+  "version": "0.3.0",
+  "description": "Social media content skills and MCP server for small product brands: find outlier posts, mine comments, clone and remix carousels, generate product photos and UGC videos, and schedule posts.",
+  "logo": "assets/logo-400.png",
+  "suggestedPrompts": [
+    "Find outlier carousels about home espresso on TikTok and Instagram from the last month",
+    "List my Mostly brands and make a 5-slide carousel from my brand kit",
+    "Clone this carousel's look for my brand and draft a scheduled post"
+  ],
+  "author": {
+    "name": "Mostly So Labs",
+    "url": "https://mostly.so"
+  },
+  "homepage": "https://mostly.so",
+  "repository": "https://github.com/mostly-so/social-media-content-skills"
+}
