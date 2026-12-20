@@ -1,6 +1,6 @@
 ---
 name: mostly
-description: Set up Mostly and route requests to it. Mostly is a content team for product brands - live social research (outlier posts, comments and accounts on TikTok, Instagram and YouTube; Meta ads), carousels, product photos, AI images and video, UGC videos and scheduled posts. Use when the user mentions Mostly, wants to connect it, asks what it can do, hits a sign-in or credit error, or needs a Mostly tool that no other skill covers.
+description: Set up Mostly and route requests to it. Mostly lets an AI agent post for a brand - live social research (outlier posts, comments and accounts on TikTok, Instagram and YouTube; Meta ads), carousels, product photos, AI images and video, UGC videos and scheduled posts. Use when the user mentions Mostly, wants to connect it, asks what it can do, hits a sign-in or credit error, or needs a Mostly tool that no other skill covers.
 ---
 
 # Mostly
