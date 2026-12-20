@@ -15,10 +15,12 @@ A library of product posts that took off, saved daily by Mostly and free to sear
 - `category`: `BEAUTY`, `SUPPLEMENTS_WELLNESS`, `FITNESS`, `FASHION`, `HOME_KITCHEN`, `FOOD_DRINK`, `PETS`, `BABY_KIDS`, `TECH_GADGETS`.
 - `brand`: a slug from `list_library_brands`, or a brand name.
 - `sort`: `views`, `multiplier` (how far it beat the account's usual views), `newest`; with a query the default is best match.
-- `format`, `hook`, `productShown`: only match posts that have already been broken down (each result says `tagged`). Use them to narrow, not to start.
+- `format`, `hook`, `productShown`: set on nearly every post. Use them to narrow, not to start.
 - `mediaType`, `minViews`, `postedWithinDays`, `page` (24 a page).
 
-Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`, `brand`, `category`, and `tags` once broken down. Searches are free (a generous daily allowance per account).
+Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`, `brand`, `category`, and `tags` (format and hook; the rest once broken down). Searches are free (a generous daily allowance per account).
+
+With a `query` or `brand`, the first page also has `brandPosts`: up to 12 creator posts about the brands Mostly tracks, with `url`, `brand`, `idea`, `format` and `views` (`brandPostsTotal` is how many match). They have no `id`, so `get_library_post` can't open them: use `get_library_brand` for the rest of that brand's posts, or `import_creative` the url to remake one. They aren't checked against the account's usual views, so judge them on views.
 
 ## Open one → `get_library_post`
 
@@ -30,7 +32,7 @@ Brands in the library with posts, total views, views in the last 30 days and cre
 
 ## One brand in depth → `get_library_brand`
 
-For brands with `hasReport: true`: every creator TikTok found about the brand, with total views, posts over 100K, new posts a week, views by the month posts went up, formats and how each does, who brings the views, top creators and one-line ideas from the best posts, plus the posts with filters (`format`, `language`, `creatorSize`, `paidOnly`, `sort`). Free accounts get 5 reports a day with the top 12 posts; Starter and Pro get 100 a day, every post and creators' public emails. Use it for "how does X do UGC", competitor comparisons and finding creators. These posts aren't in `search_library`: to remake one, `import_creative` its url first.
+For brands with `hasReport: true`: every creator TikTok found about the brand, with total views, posts over 100K, new posts a week, views by the month posts went up, formats and how each does, who brings the views, top creators and one-line ideas from the best posts, plus the posts with filters (`format`, `language`, `creatorSize`, `paidOnly`, `sort`). Free accounts get 5 reports a day with the top 12 posts; Starter and Pro get 100 a day, every post and creators' public emails. Use it for "how does X do UGC", competitor comparisons and finding creators. To remake one of these posts, `import_creative` its url first.
 
 ## Output
 
