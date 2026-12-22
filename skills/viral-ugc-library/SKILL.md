@@ -5,7 +5,7 @@ description: Search Mostly's free library of viral UGC - TikTok posts for real p
 
 # Viral UGC library
 
-A library of product posts that took off, saved daily by Mostly and free to search. Start here before paying for live searches: it is instant and costs nothing.
+A library of product posts that took off, saved daily by Mostly and free to search. Start here before paying for live searches: it is instant and costs nothing. Each account gets 100 different posts a day on Free and 500 on paid plans; seeing a post again does not count, so filter first instead of paging through everything.
 
 **Calling Mostly:** use the Mostly MCP tools if they're connected, otherwise `mostly tools call <tool> --args '<json>'`. Setup: the `mostly` skill.
 
