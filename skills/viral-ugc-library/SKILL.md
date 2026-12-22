@@ -18,9 +18,9 @@ A library of product posts that took off, saved daily by Mostly and free to sear
 - `format`, `hook`, `productShown`: set on nearly every post. Use them to narrow, not to start.
 - `mediaType`, `minViews`, `postedWithinDays`, `page` (24 a page).
 
-Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`, `brand`, `category`, and `tags` (format and hook; the rest once broken down). Searches are free (a generous daily allowance per account).
+Each post has `id`, `postUrl`, `thumbnailUrl`, `caption`, `views`, `multiplier`, `paidReach`, `brand`, `category`, and `tags` (format and hook; the rest once broken down). `paidReach` is `Partner`, `Promoted` or `Likely boosted` when some of the views were paid for; prefer posts without it as proof of what works on its own, and say so when you use one. Searches are free (a generous daily allowance per account).
 
-With a `query` or `brand`, the first page also has `brandPosts`: up to 12 creator posts about the brands Mostly tracks, with `url`, `brand`, `idea`, `format` and `views` (`brandPostsTotal` is how many match). They have no `id`, so `get_library_post` can't open them: use `get_library_brand` for the rest of that brand's posts, or `import_creative` the url to remake one. They aren't checked against the account's usual views, so judge them on views.
+With a `query` or `brand`, the first page also has `brandPosts`: up to 12 more creator posts about the brands Mostly tracks, with `url`, `brand`, `idea`, `format` and `views` (`brandPostsTotal` is how many match). They have no `id`, so `get_library_post` can't open them: use `get_library_brand` for the rest of that brand's posts, or `import_creative` the url to remake one. They haven't been shown to beat the account's usual views, so treat them as extra examples, not proof.
 
 ## Open one → `get_library_post`
 
