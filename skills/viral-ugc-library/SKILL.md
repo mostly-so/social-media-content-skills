@@ -1,6 +1,6 @@
 ---
 name: viral-ugc-library
-description: Search Mostly's free library of viral product UGC - TikTok posts for real products (skincare, supplements, fashion, home, food, pets, tech) that beat their account's usual views - and open any post's hook, beats and why it worked. Use when the user wants examples, references or inspiration for a product or category, asks "show me viral UGC for X", "what formats work for supplements", "examples of unboxing videos", "which brands win with UGC", or wants proof before making content. Free; no credits.
+description: Search Mostly's free library of viral UGC - TikTok posts for real products and apps (beauty, supplements, fashion, home, food, pets, tech, software) that beat their account's usual views - and open any post's hook, beats and why it worked. Use when the user wants examples, references or inspiration for a product or category, asks "show me viral UGC for X", "what formats work for supplements", "examples of unboxing videos", "which brands win with UGC", or wants proof before making content. Free; no credits.
 ---
 
 # Viral UGC library
@@ -13,6 +13,8 @@ A library of product posts that took off, saved daily by Mostly and free to sear
 
 - `query`: the product or idea in plain words ("retinol serum", "air fryer", "protein powder"). Leave it empty to browse a category.
 - `category`: `BEAUTY`, `SUPPLEMENTS_WELLNESS`, `FITNESS`, `FASHION`, `HOME_KITCHEN`, `FOOD_DRINK`, `PETS`, `BABY_KIDS`, `TECH_GADGETS`.
+- `kind`: `APP` for apps and software, `PRODUCT` for physical products. For an app or SaaS, start with `APP`.
+- `appTopic`: one type of app: `AI tool`, `Creative app`, `Learning app`, `Health app`, `Money app`, `Social app`, `Lifestyle app`, `Business tool`, `Game`.
 - `brand`: a slug from `list_library_brands`, or a brand name.
 - `sort`: `views`, `multiplier` (how far it beat the account's usual views), `newest`; with a query the default is best match.
 - `format`, `hook`, `productShown`: set on nearly every post. Use them to narrow, not to start.
@@ -28,7 +30,7 @@ With a `query` or `brand`, the first page also has `brandPosts`: up to 12 more c
 
 ## Who's winning → `list_library_brands`
 
-Brands in the library with posts, total views, views in the last 30 days and creators. `category` and `sort` (`views`, `recent_views`, `posts`). Pass a brand's `slug` to `search_library`.
+Brands in the library with posts, total views, views in the last 30 days and creators. `category`, `kind` (`APP` or `PRODUCT`) and `sort` (`views`, `recent_views`, `posts`). Pass a brand's `slug` to `search_library`.
 
 ## One brand in depth → `get_library_brand`
 
