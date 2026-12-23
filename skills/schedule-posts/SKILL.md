@@ -1,6 +1,6 @@
 ---
 name: schedule-posts
-description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Bluesky and Google Business posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
+description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky and Google Business posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
 ---
 
 # Schedule posts
@@ -11,7 +11,7 @@ Agents create **drafts**. A draft goes out only when it's published: the user ap
 
 ## 1. Check the accounts
 
-`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `accountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`, `BLUESKY`) and give the user the link.
+`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `accountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`, `THREADS`, `BLUESKY`, `GOOGLE_BUSINESS`) and give the user the link.
 
 ## 2. Make sure the media is ready
 
@@ -21,7 +21,7 @@ Agents create **drafts**. A draft goes out only when it's published: the user ap
 
 ## 3. Write the caption
 
-Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short; Google Business up to 1,500 characters with one photo (no video) and an optional button link; Bluesky 300 characters at most, up to 4 images or one video. Check `search_brand_memory` for the brand's voice and posting rules first.
+Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short; Google Business up to 1,500 characters with one photo (no video) and an optional button link; Threads 500 characters at most (emoji count as several), up to 20 images or videos; Bluesky 300 characters at most, up to 4 images or one video. Check `search_brand_memory` for the brand's voice and posting rules first.
 
 **One post per piece of media.** When the same video or carousel goes to several accounts with different captions (a founder's X and the brand's X, or TikTok + Instagram + YouTube), make one post with a caption per account, not one post per account.
 
