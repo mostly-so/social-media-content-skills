@@ -1,6 +1,6 @@
 ---
 name: schedule-posts
-description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Google Business, Discord and Mastodon posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
+description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Google Business, Discord, Mastodon and Slack (beta) posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
 ---
 
 # Schedule posts
