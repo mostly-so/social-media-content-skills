@@ -66,7 +66,7 @@ Setup for every client: [mostly.so/docs/mcp/setup](https://mostly.so/docs/mcp/se
 
 | Skill | Use it when you want to… | You get |
 |---|---|---|
-| [`schedule-posts`](skills/schedule-posts/) | Post to TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Google Business and Discord | Scheduled drafts with native captions, a posting plan, queue fixes |
+| [`schedule-posts`](skills/schedule-posts/) | Post to TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Google Business, Discord and Mastodon | Scheduled drafts with native captions, a posting plan, queue fixes |
 | [`content-performance-review`](skills/content-performance-review/) | See how your accounts are doing and what to post next | Breakouts, underperformers, winning formats, next post ideas |
 
 ### The full loop
