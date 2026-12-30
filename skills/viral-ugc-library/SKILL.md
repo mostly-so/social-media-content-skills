@@ -5,7 +5,7 @@ description: Search Mostly's free library of viral UGC - TikTok posts for real p
 
 # Viral UGC library
 
-A library of product posts that took off, saved daily by Mostly and free to search. Start here before paying for live searches: it is instant and costs nothing. Each account gets 100 different posts a day on Free and 500 on paid plans; seeing a post again does not count, so filter first instead of paging through everything.
+A library of product posts that took off, saved daily by Mostly and free to search. Start here before paying for live searches: it is instant and costs nothing. Free accounts get 25 different posts a day; paid plans are unlimited, up to 200 new posts an hour. Seeing a post again does not count, so filter first instead of paging through everything.
 
 **Calling Mostly:** use the Mostly MCP tools if they're connected, otherwise `mostly tools call <tool> --args '<json>'`. Setup: the `mostly` skill.
 
@@ -27,7 +27,7 @@ With a `query` or `brand`, the first page also has `brandPosts`: up to 12 more c
 
 ## Open one → `get_library_post`
 
-`id` from a search. Returns the breakdown: format, hook (verbatim and as a reusable pattern), beats in order, pacing, style, CTA, why it worked and how another brand could remix it. A post nobody has opened before is broken down on the spot (about 30 seconds) and counts toward a daily allowance of new breakdowns; posts already broken down are unlimited.
+`id` from a search. Returns the breakdown: format, hook (verbatim and as a reusable pattern), beats in order, pacing, style, CTA, why it worked and how another brand could remix it, plus `transcript`, what is said word for word (null when nobody speaks). A post nobody has opened before is broken down on the spot (about 30 seconds) and counts toward a daily allowance of new breakdowns; posts already broken down are unlimited.
 
 ## Who's winning → `list_library_brands`
 
