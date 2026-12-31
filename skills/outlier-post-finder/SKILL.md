@@ -15,6 +15,7 @@ Raw views mislead: a million views is normal for a big account and a fluke for a
 - `query`: how people would caption it ("morning skincare routine", "things I wish I knew before Japan"). Two or three focused queries beat one broad one.
 - `platforms`: `TIKTOK`, `INSTAGRAM`, `YOUTUBE` (default all three; 1 credit each).
 - `mediaType`: `VIDEO` or `CAROUSEL` when only one matters.
+- `country`: a two-letter code like `VN` to search TikTok in one country. Write the query in that country's language.
 
 **One account** → `get_account_outliers`
 - `account`: handle (with or without @) or profile link; `platform`.
