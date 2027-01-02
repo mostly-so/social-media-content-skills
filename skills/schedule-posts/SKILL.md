@@ -1,6 +1,6 @@
 ---
 name: schedule-posts
-description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Google Business, Discord, Mastodon, Telegram and Slack (beta) posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
+description: Turn finished Mostly carousels, videos or images into scheduled TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Threads, Pinterest, Bluesky, Google Business, Discord, Mastodon, Telegram and Slack (beta) posts - native captions, connected accounts, posting times - and manage the queue (reschedule, cancel, retry failed posts). Use when the user says "post this", "schedule these for next week", "make a posting plan", "what's scheduled", "move Tuesday's post", or a post failed.
 ---
 
 # Schedule posts
@@ -11,7 +11,7 @@ Agents create **drafts**. A draft goes out only when it's published: the user ap
 
 ## 1. Check the accounts
 
-`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `accountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`, `THREADS`, `BLUESKY`, `GOOGLE_BUSINESS`, `DISCORD`, `MASTODON`, `TELEGRAM`) and give the user the link.
+`list_integrations` (with `brandId`; `isBrandScoped` marks the brand's own accounts) shows the connected accounts and any that need reconnecting. Note each account's `accountId` when a platform has more than one account, or when the user names the accounts to post from. Missing a platform → `get_connect_link` with `platform` (`TIKTOK`, `INSTAGRAM`, `YOUTUBE`, `TWITTER` for X, `LINKEDIN`, `FACEBOOK`, `THREADS`, `PINTEREST`, `BLUESKY`, `GOOGLE_BUSINESS`, `DISCORD`, `MASTODON`, `TELEGRAM`) and give the user the link.
 
 ## 2. Make sure the media is ready
 
@@ -21,7 +21,7 @@ Agents create **drafts**. A draft goes out only when it's published: the user ap
 
 ## 3. Write the caption
 
-Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short; Google Business up to 1,500 characters with one photo (no video) and an optional button link; Threads 500 characters at most (emoji count as several), up to 20 images or videos; Bluesky 300 characters at most, up to 4 images or one video; Mastodon 500 characters on most servers (links count as 23), up to 4 images or one video; Telegram 4,096 characters, or 1,024 with media, up to 10 photos and videos, plain text only. Check `search_brand_memory` for the brand's voice and posting rules first.
+Native to each platform: hook in the first line; TikTok and Instagram 3-5 relevant hashtags; LinkedIn no hashtag wall, a clear point of view; X short; Google Business up to 1,500 characters with one photo (no video) and an optional button link; Threads 500 characters at most (emoji count as several), up to 20 images or videos; Pinterest a searchable description up to 800 characters with a title, one video or up to 5 images; Bluesky 300 characters at most, up to 4 images or one video; Mastodon 500 characters on most servers (links count as 23), up to 4 images or one video; Telegram 4,096 characters, or 1,024 with media, up to 10 photos and videos, plain text only. Check `search_brand_memory` for the brand's voice and posting rules first.
 
 **One post per piece of media.** When the same video or carousel goes to several accounts with different captions (a founder's X and the brand's X, or TikTok + Instagram + YouTube), make one post with a caption per account, not one post per account.
 
@@ -43,8 +43,9 @@ Native to each platform: hook in the first line; TikTok and Instagram 3-5 releva
 - `title`: optional (TikTok photo posts show up to 90 characters; YouTube uses it as the video title, or set it per account)
 - TikTok: posts go out to Everyone with comments, duet, stitch and recommended music on. Change them when the user or brand memory says so: `tiktokPrivacyLevel`, and `tiktok` (top level, or per account) with `allowComments`, `allowDuet`, `allowStitch`, `autoAddMusic` (photo posts; turn off when the slides should be silent), `aiGenerated` (AI label on videos), `disclosure` (`YOUR_BRAND` when the post promotes the brand's own product, `BRANDED_CONTENT` for a paid partnership), `sendToDrafts` (lands in the account's TikTok drafts so the user can add a sound and post from the app)
 - Instagram trial reel: to test a single-video reel on non-followers before it reaches the profile, set `instagram: { trialReel: "MANUAL" }` on that account (the user checks results in the Instagram app after about a day and shares it to their profile there), or `"SS_PERFORMANCE"` to let Instagram share it if it performs well. Only accounts connected with Mostly's own Instagram login can do it (`canAutoDm` in `list_integrations`)
+- Pinterest: `pinterest: { board, link }` on the account picks the board (name or id from `boards` in `list_integrations`; null = the default board) and the web page the Pin opens, such as the product page
 
-TikTok, Instagram and YouTube need media; YouTube needs exactly one video.
+TikTok, Instagram, YouTube and Pinterest need media; YouTube needs exactly one video.
 
 ## 5. Publish or schedule
 
