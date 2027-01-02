@@ -18,6 +18,7 @@ Raw views mislead: a million views is normal for a big account and a fluke for a
 - `country`: a two-letter code like `VN` to search TikTok in one country. Write the query in that country's language.
 - `postedWithinDays`: only posts from the last N days (up to 180), such as `30`.
 - `shopLinkOnly`: `true` to keep only TikTok posts that link to a TikTok Shop product. TikTok only reports these links in some countries (Vietnam, Thailand, Indonesia, Malaysia, the Philippines, Mexico), never for US or UK posts.
+- `includePromoted`: `true` to also get the TikTok posts someone paid to promote, in a separate `promotedPosts` list (free). Use it to see what sellers put money behind. Their views are partly bought, so never count them as outliers.
 
 **One account** → `get_account_outliers`
 - `account`: handle (with or without @) or profile link; `platform`.
