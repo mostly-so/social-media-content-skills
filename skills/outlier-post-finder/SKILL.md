@@ -16,6 +16,8 @@ Raw views mislead: a million views is normal for a big account and a fluke for a
 - `platforms`: `TIKTOK`, `INSTAGRAM`, `YOUTUBE` (default all three; 1 credit each).
 - `mediaType`: `VIDEO` or `CAROUSEL` when only one matters.
 - `country`: a two-letter code like `VN` to search TikTok in one country. Write the query in that country's language.
+- `postedWithinDays`: only posts from the last N days (up to 180), such as `30`.
+- `shopLinkOnly`: `true` to keep only TikTok posts that link to a TikTok Shop product.
 
 **One account** → `get_account_outliers`
 - `account`: handle (with or without @) or profile link; `platform`.
