@@ -16,7 +16,7 @@ A library of product posts that took off, saved daily by Mostly and free to sear
 - `kind`: `APP` for apps and software, `PRODUCT` for physical products. For an app or SaaS, start with `APP`.
 - `appTopic`: one type of app: `AI tool`, `Creative app`, `Learning app`, `Health app`, `Money app`, `Social app`, `Lifestyle app`, `Business tool`, `Game`.
 - `brand`: a slug from `list_library_brands`, or a brand name.
-- `language`: a two-letter code (`es`, `fr`, `ar`, `id`, `pt`) or `all`. English when left out, so pass it when the user sells in another language.
+- `language`: a two-letter code (`es`, `fr`, `ar`, `id`, `pt`) or `all`. English when left out (every language if no English post matches), so pass it when the user sells in another language. Accents in the query are optional: `son moi` also finds `son môi`.
 - `sort`: `views`, `multiplier` (how far it beat the account's usual views), `newest`; with a query the default is best match.
 - `format`, `hook`, `productShown`: set on nearly every post. Use them to narrow, not to start.
 - `mediaType`, `minViews`, `postedWithinDays`, `page` (24 a page).
